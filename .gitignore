@@ -1,0 +1,13 @@
+/Veyra.html
+/Tablet/assets/
+/Tablet/compilacion/
+*.apk
+*.idsig
+*.veyra
+*.p12
+*.jks
+*.dpapi
+*.keystore
+*.pdf
+*.db
+.env*

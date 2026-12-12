@@ -1,0 +1,31 @@
+
+@media screen {
+ body[data-tablet] button,body[data-tablet] .writing-tools summary{min-height:44px}
+ body[data-tablet] nav.rail{overscroll-behavior:contain}
+ body[data-tablet] .tablet-chapters{white-space:nowrap}
+ body[data-tablet] #modal{max-height:85dvh;overflow:auto}
+ body[data-tablet] #manuscript{overflow-wrap:anywhere}
+ body[data-tablet] #selectionTools{max-width:calc(100vw - 16px);gap:4px}
+ body[data-tablet] #selectionTools button{padding:7px;font-size:.83rem}
+}
+@media screen and (max-width:1000px){
+ body[data-tablet] #top{gap:9px;padding:9px 12px;align-items:center;flex-wrap:wrap}
+ body[data-tablet] .header-actions{gap:5px}
+ body[data-tablet] .workspace{display:flex;flex-direction:column}
+ body[data-tablet] nav.rail{flex-flow:row nowrap;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--line)}
+ body[data-tablet] .rail .nav-item{flex:0 0 auto;white-space:nowrap}
+ body[data-tablet] .rail .project-pin,body[data-tablet] .rail .local{display:none}
+ body[data-tablet] .editor-head{flex-wrap:wrap}
+ body[data-tablet] .editor-inner{padding:17px clamp(17px,5vw,55px) 5px}
+ body[data-tablet] .workspace.tablet-writing .list-pane{display:none}
+ body[data-tablet][data-tablet-list] .workspace.tablet-writing .list-pane{display:block;border-bottom:1px solid var(--line)}
+ body[data-tablet] .workspace.tablet-writing .entry-list{display:flex;overflow-x:auto}
+ body[data-tablet] .workspace.tablet-writing .entry{flex:0 0 170px}
+ body[data-tablet] .workspace.tablet-writing .editor{min-height:55vh}
+ body[data-tablet] .workspace.tablet-writing #manuscript{min-height:38vh}
+ body[data-tablet] .side{border-top:1px solid var(--line);border-left:0}
+ body[data-tablet] .focus-mode .tablet-chapters{pointer-events:none}
+}
+@media screen and (min-width:1001px){body[data-tablet] .tablet-chapters{display:none}}
+
+@media screen {body[data-tablet] #quickPane,body[data-tablet] #textFormatPanel{max-width:calc(100vw - 20px);max-height:70dvh;overflow:auto}body[data-tablet] .chapter-tools{flex-wrap:wrap}body[data-tablet] .header-end{flex-wrap:wrap}}
