@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.veyra.tablet" android:versionCode="63400" android:versionName="0.6.34">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.veyra.tablet" android:versionCode="63500" android:versionName="0.6.35">
  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
  <application android:allowBackup="false" android:dataExtractionRules="@xml/privacy" android:fullBackupContent="false" android:usesCleartextTraffic="false" android:label="Veyra" android:theme="@style/AppTheme" android:icon="@drawable/veyra">
   <activity android:name=".VeyraActivity" android:exported="true" android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode" android:windowSoftInputMode="adjustResize">

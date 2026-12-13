@@ -224,12 +224,12 @@ function chapterBadge(){
 function top(){
  const active=project();
  const projects=state.projects.map(p=>'<button type="button" class="head-menu-item'+(p.id===projectId?' current':'')+'" data-action="pick-project" data-id="'+html(p.id)+'"'+(p.id===projectId?' aria-current="true"':'')+'><span>'+html(p.name)+'</span>'+(p.id===projectId?'<span aria-hidden="true">✓</span>':'')+'</button>').join('');
- $('top').innerHTML='<button type="button" class="brand home-brand" data-action="home" aria-label="Inicio: mis novelas" title="Inicio: mis novelas">'+mark+'<span class="brand-word"><b>Veyra</b><span>Taller de escritura · v0.6.34</span></span></button>'
+ $('top').innerHTML='<button type="button" class="brand home-brand" data-action="home" aria-label="Inicio: mis novelas" title="Inicio: mis novelas">'+mark+'<span class="brand-word"><b>Veyra</b><span>Taller de escritura · v0.6.35</span></span></button>'
  +'<details class="head-menu head-project"><summary title="'+html(active?.name||'Novelas')+'"><span>'+html(screen==='home'?'Mis novelas':active?.name||'Novelas')+'</span>'+ico('chevron')+'</summary><div class="head-popover" aria-label="Novelas">'
  +(projects?'<div class="head-project-list">'+projects+'</div>':'')
  +btn('home','Inicio · Mis novelas','book','head-menu-item')+(active&&screen!=='home'?btn('rename','Renombrar novela','pen','head-menu-item'):'')+btn('new-project','Nueva novela','plus','head-menu-item')+'</div></details>'
  +(active&&screen!=='home'&&!Boolean(document.body.dataset.tablet)?workspaceNav():'')
- +'<div class="header-end">'+(chapterBadge()?'<button type="button" id="quickToggle" class="quick-toggle quiet" data-action="quick-toggle" aria-expanded="false" aria-controls="quickPane">Consulta rápida'+ico('chevron')+'</button>':'')+(chapterBadge()?'<button type="button" id="focusChapterToggle" class="focus-chapter-toggle quiet" data-action="focus-chapter" aria-expanded="false" aria-controls="chapterSettings">Capítulo '+chapterBadge()+ico('chevron')+'</button>':'')
+ +'<div class="header-end">'+(chapterBadge()&&!Boolean(document.body.dataset.tablet)?'<button type="button" id="quickToggle" class="quick-toggle quiet" data-action="quick-toggle" aria-expanded="false" aria-controls="quickPane">Consulta rápida'+ico('chevron')+'</button>':'')+(chapterBadge()?'<button type="button" id="focusChapterToggle" class="focus-chapter-toggle quiet" data-action="focus-chapter" aria-expanded="false" aria-controls="chapterSettings">Capítulo '+chapterBadge()+ico('chevron')+'</button>':'')
  +(document.body.dataset.tablet?'<details class="head-menu head-actions"><summary aria-label="Más opciones" title="Más opciones"><span aria-hidden="true">⋯</span></summary><div class="head-popover" aria-label="Más opciones">'
  +btn('export','Exportar','down','head-menu-item')+btn('settings','Ajustes','','head-menu-item')+'</div></details>'
   :(!chapterBadge()?footerIcon('export','Exportar o importar','down'): '')+footerIcon('settings','Ajustes','cog'))+'</div>';
@@ -323,9 +323,9 @@ function editor(p){
   return '<section class="editor cardeditor" id="work"><div class="eyebrow">'+html(titles[screen])+'</div>'+field('Título','title',x.title,false,160)+'<div class="card-fields">'+fields+'</div></section>';
  }
  return '<section class="editor manuscript-editor" id="work"><div class="editor-inner"><div class="chapter-settings" id="chapterSettings" role="region" aria-label="Datos del capítulo"><div class="editor-head"><div class="eyebrow">Manuscrito <span> / </span> Capítulo '+chapterBadge()+'</div>'
- +' '+'</div><label class="title-block"><span class="sr-only">Título del capítulo</span><input id="chapterTitle" data-field="title" maxlength="160" value="'+html(x.title)+'"></label>'+(Boolean(document.body.dataset.tablet)?'':sidePane())+'</div>'
+ + (document.body.dataset.tablet?fontPicker()+textViewControls():'')+'</div><label class="title-block"><span class="sr-only">Título del capítulo</span><input id="chapterTitle" data-field="title" maxlength="160" value="'+html(x.title)+'"></label>'+(Boolean(document.body.dataset.tablet)?'':sidePane())+'</div>'
  + (document.body.dataset.tablet?writingTools():'')+'<div id="manuscript" data-field="text" role="textbox" aria-multiline="true" aria-label="Texto del capítulo" contenteditable="true" data-placeholder="Empezá a escribir."></div><div id="readingPreview" aria-label="Vista de lectura" tabindex="0" hidden></div></div>'
- + (document.body.dataset.tablet?writingFooter(x)+textFormatPanel()+quickPanel():'')+findDialog()+'</section>';
+ + (document.body.dataset.tablet?writingFooter(x):'')+findDialog()+'</section>';
 }
 function versionPane(x){
  const v=x.versions[0];
@@ -379,7 +379,7 @@ function toggleTextFormat(open,restore=false){
 function writingTools(){
  const tool=(action,label,glyph,id='',attrs='')=>'<button type="button" class="tool-icon" data-action="'+action+'" data-id="'+id+'" aria-label="'+html(label)+'" title="'+html(label)+'" '+attrs+'>'+glyph+'</button>';
  return '<div class="chapter-tools" id="writingTools" role="group" aria-label="Herramientas de escritura">'
- +('<span class="chapter-tool-set">'+tool('text-format','Formato del manuscrito','Aa','','id="textFormatToggle" aria-expanded="false" aria-controls="textFormatPanel"')+'</span>')
+ +(!document.body.dataset.tablet?'<span class="chapter-tool-set">'+tool('text-format','Formato del manuscrito','Aa','','id="textFormatToggle" aria-expanded="false" aria-controls="textFormatPanel"')+'</span>':'')
  +'<span class="chapter-tool-set" role="group" aria-label="Historial">'+tool('edit-history','Deshacer (Ctrl+Z)',ico('undo'),'undo')+tool('edit-history','Rehacer (Ctrl+Y)',ico('redo'),'redo')+'</span>'
  +'<span class="chapter-tool-set" role="group" aria-label="Formato">'+tool('format','Negrita (Ctrl+B)','<strong aria-hidden="true">B</strong>','bold')+tool('format','Cursiva (Ctrl+I)','<em aria-hidden="true">I</em>','italic')+'</span>'
  +'<span class="chapter-tool-set" role="group" aria-label="Registros">'+tool('n-cite','Registrar selección',ico('clock'))+tool('n-cite-card','Nueva ficha de personaje',ico('persons'))+'</span>'

@@ -1,31 +1,26 @@
 
 @media screen {
- body[data-tablet] button,body[data-tablet] .writing-tools summary{min-height:44px}
- body[data-tablet] nav.rail{overscroll-behavior:contain}
- body[data-tablet] .tablet-chapters{white-space:nowrap}
- body[data-tablet] #modal{max-height:85dvh;overflow:auto}
- body[data-tablet] #manuscript{overflow-wrap:anywhere}
- body[data-tablet] #selectionTools{max-width:calc(100vw - 16px);gap:4px}
- body[data-tablet] #selectionTools button{padding:7px;font-size:.83rem}
+ body[data-tablet-native] #top button,body[data-tablet-native] #writingTools button,body[data-tablet-native] #top summary{min-height:40px}
+ body[data-tablet-native] #top .header-end{min-width:0;flex-wrap:wrap}
+ body[data-tablet-native] .tablet-chapters{display:none;white-space:nowrap}
+ body[data-tablet-native] #manuscript{overflow-wrap:anywhere}
+ body[data-tablet-native] #modal{max-height:85dvh;overflow:auto}
+ body[data-tablet-native] #selectionTools{max-width:calc(100vw - 16px);gap:4px}
+ body[data-tablet-native] #selectionTools button{min-height:44px;padding:7px;font-size:.83rem}
+ body[data-tablet-native] #quickPane,body[data-tablet-native] #textFormatPanel{max-width:calc(100vw - 20px);max-height:70dvh;overflow:auto}
+ body[data-tablet-native] #shell.writing-workspace>#writingTools{flex-wrap:wrap;gap:5px}
 }
-@media screen and (max-width:1000px){
- body[data-tablet] #top{gap:9px;padding:9px 12px;align-items:center;flex-wrap:wrap}
- body[data-tablet] .header-actions{gap:5px}
- body[data-tablet] .workspace{display:flex;flex-direction:column}
- body[data-tablet] nav.rail{flex-flow:row nowrap;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--line)}
- body[data-tablet] .rail .nav-item{flex:0 0 auto;white-space:nowrap}
- body[data-tablet] .rail .project-pin,body[data-tablet] .rail .local{display:none}
- body[data-tablet] .editor-head{flex-wrap:wrap}
- body[data-tablet] .editor-inner{padding:17px clamp(17px,5vw,55px) 5px}
- body[data-tablet] .workspace.tablet-writing .list-pane{display:none}
- body[data-tablet][data-tablet-list] .workspace.tablet-writing .list-pane{display:block;border-bottom:1px solid var(--line)}
- body[data-tablet] .workspace.tablet-writing .entry-list{display:flex;overflow-x:auto}
- body[data-tablet] .workspace.tablet-writing .entry{flex:0 0 170px}
- body[data-tablet] .workspace.tablet-writing .editor{min-height:55vh}
- body[data-tablet] .workspace.tablet-writing #manuscript{min-height:38vh}
- body[data-tablet] .side{border-top:1px solid var(--line);border-left:0}
- body[data-tablet] .focus-mode .tablet-chapters{pointer-events:none}
+@media screen and (max-width:960px){
+ body[data-tablet-native] .tablet-chapters{display:inline-flex;align-items:center;padding-inline:9px}
+ body[data-tablet-native] #shell.writing-workspace:has(>.manuscript-editor){display:grid;--chapter-rail:0px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+ body[data-tablet-native] #shell.writing-workspace>.list-pane{display:none}
+ body[data-tablet-native][data-tablet-list] #shell.writing-workspace:has(>.manuscript-editor){grid-template-rows:auto auto minmax(0,1fr) auto}
+ body[data-tablet-native][data-tablet-list] #shell.writing-workspace>.list-pane{display:block;grid-column:1;grid-row:2;max-height:140px;overflow:auto}
+ body[data-tablet-native] #shell.writing-workspace>.list-pane .entry-list{display:flex;overflow:auto}
+ body[data-tablet-native] #shell.writing-workspace>.list-pane .entry{flex:0 0 145px}
+ body[data-tablet-native] #shell.writing-workspace>.manuscript-editor{grid-column:1;grid-row:2}
+ body[data-tablet-native] #shell.writing-workspace>.editor-foot{grid-row:3;gap:5px}
+ body[data-tablet-native][data-tablet-list] #shell.writing-workspace>.manuscript-editor{grid-row:3}
+ body[data-tablet-native][data-tablet-list] #shell.writing-workspace>.editor-foot{grid-row:4}
+ body[data-tablet-native] #shell.writing-workspace>.manuscript-editor>.editor-inner{--desk-gutter:max(0px,calc((100% - var(--desk-sheet))/2))}
 }
-@media screen and (min-width:1001px){body[data-tablet] .tablet-chapters{display:none}}
-
-@media screen {body[data-tablet] #quickPane,body[data-tablet] #textFormatPanel{max-width:calc(100vw - 20px);max-height:70dvh;overflow:auto}body[data-tablet] .chapter-tools{flex-wrap:wrap}body[data-tablet] .header-end{flex-wrap:wrap}}
